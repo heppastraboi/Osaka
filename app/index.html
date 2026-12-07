@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오사카·고베·교토 현지 가이드 (12/28~31)</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1d1f;--sub:#6b6b70;--line:#e6e2d9;--acc:#c8382d;--accink:#fff;--ok:#2f7d4f}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1f1f23;--ink:#f2f2f3;--sub:#9a9aa1;--line:#303036;--acc:#e8584c;--accink:#fff;--ok:#5cc489}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;line-height:1.5;padding:env(safe-area-inset-top) 0 calc(72px + env(safe-area-inset-bottom))}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:480px;margin:0 auto;padding:16px}
+.sub{font-size:13px;color:var(--sub)}
+.mid{font-size:17px}
+.hero{background:var(--card);border-radius:20px;padding:22px 20px;border:1px solid var(--line)}
+.hero .time{font-size:15px;color:var(--acc);font-weight:700;letter-spacing:.02em}
+.hero h1{font-size:28px;line-height:1.25;margin:6px 0 10px;font-weight:800}
+.hero .move{font-size:17px;margin:0 0 4px}
+.hero .note{font-size:13px;color:var(--sub);margin:0 0 18px}
+.btn{display:block;text-align:center;background:var(--acc);color:var(--accink);text-decoration:none;font-size:17px;font-weight:700;padding:14px;border-radius:14px}
+.link{display:inline-block;margin-top:14px;font-size:13px;color:var(--sub);background:none;border:0;padding:6px 0;text-decoration:underline;font-family:inherit}
+.next{margin:22px 4px 0}
+.next h2{font-size:13px;color:var(--sub);font-weight:600;margin:0 0 6px}
+.row{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .t{width:48px;flex:none;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;padding-top:2px}
+.row .b{flex:1;min-width:0}
+.row .b strong{font-size:17px;font-weight:600}
+.row .b p{margin:2px 0 0;font-size:13px;color:var(--sub)}
+.row.cur .t{color:var(--acc);font-weight:700}
+.row.done{opacity:.45}
+.dayhead{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px}
+.dayhead h1{font-size:28px;margin:0;font-weight:800}
+.dayhead button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px}
+.row .b a{font-size:13px;color:var(--acc);text-decoration:none;display:inline-block;margin-top:4px}
+h2.sec{font-size:17px;margin:26px 4px 8px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:13px}
+th,td{padding:10px 12px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--sub);font-weight:600;border-top:0}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:17px}
+.chk:first-child{border-top:0}
+.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--ok)}
+.chk.on span{text-decoration:line-through;color:var(--sub)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;text-align:center;text-decoration:none;padding:12px 0;font-size:13px;color:var(--sub)}
+nav a.on{color:var(--acc);font-weight:700}
+.ex{background:var(--card);border-radius:10px;margin-top:10px;padding:2px 14px}.ex summary{padding:12px 0;font-size:14px;color:var(--sub);cursor:pointer}.exa{font-size:12px;color:var(--sub);margin:10px 0 2px;letter-spacing:.02em}.exr{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-top:1px solid rgba(128,128,128,.18);font-size:14px}.exr span{font-size:12px;color:var(--sub)}.exr a{color:inherit}.exn{font-size:11px;color:var(--sub);padding:8px 0 12px}
+.warn{background:var(--card);border-left:4px solid var(--acc);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--sub);margin-top:14px}
+.hfab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:20;height:48px;padding:0 18px;border-radius:24px;border:0;background:var(--ink);color:var(--bg);font:700 15px/1 inherit;font-family:inherit;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.hbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:29}
+.hsh{position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:88vh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;outline:0}
+.hsh[hidden],.hbg[hidden],.hjp[hidden],.hmic[hidden],.hsh .link[hidden]{display:none}
+.hhd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hhd h2{font-size:17px;margin:0}
+.hhd button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px}
+.hmic{display:block;width:100%;height:64px;margin:12px 0;border:0;border-radius:16px;background:var(--acc);color:var(--accink);font:700 17px/1 inherit;font-family:inherit}
+.hmic.on{background:var(--ok)}
+.hrow{display:flex;gap:8px;align-items:stretch}
+.hrow textarea{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:16px/1.4 inherit;font-family:inherit;background:var(--card);color:var(--ink);resize:none}
+.hsend{flex:none;width:76px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:15px;font-weight:700;font-family:inherit}
+.hsend:disabled{opacity:.45}
+.hchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.hchips button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-family:inherit}
+.hmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.hmeta .link{margin-top:0}
+.hout{white-space:pre-wrap;font-size:17px;line-height:1.55;margin:12px 0 0}
+.hjp{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.hjpl{font-size:12px;color:var(--sub);margin-bottom:4px}
+#hjt{font-size:24px;font-weight:700;line-height:1.35}
+.hem{display:flex;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.hem a{flex:1;text-align:center;text-decoration:none;font-size:13px;padding:12px 4px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav">
+<a href="#now" data-v="now">지금</a><a href="#plan" data-v="plan">일정</a><a href="#move" data-v="move">교통</a><a href="#info" data-v="info">정보</a>
+</nav>
+<button id="hfab" class="hfab" aria-haspopup="dialog">도움 요청</button>
+<div id="hbg" class="hbg" hidden></div>
+<section id="hsh" class="hsh" role="dialog" aria-modal="true" aria-labelledby="htt" hidden tabindex="-1">
+<div class="hhd"><h2 id="htt">급할 때 Claude에게 물어보기</h2><button id="hx" aria-label="닫기">✕</button></div>
+<button id="hmic" class="hmic">🎤 말해서 물어보기</button>
+<div class="hrow"><textarea id="hin" rows="2" placeholder="예: 난바역 근처에서 길을 잃었어요" aria-label="질문 입력"></textarea><button id="hsend" class="hsend">보내기</button></div>
+<div class="hchips"><button data-q="길을 잃었어요. 지금 위치에서 숙소로 돌아가는 방법을 알려주세요.">길을 잃었어요</button><button data-q="몸이 아파요. 지금 어떻게 해야 하나요?">몸이 아파요</button><button data-q="물건을 잃어버렸거나 도난당했어요. 어떻게 해야 하나요?">분실·도난</button></div>
+<div class="hmeta"><button id="hloc" class="link">📍 내 위치 포함: 끔</button><span id="hstat" class="sub"></span></div>
+<a id="hmap" class="link" href="https://www.google.com/maps" target="_blank" rel="noopener" hidden>🗺 구글맵에서 현재 위치 확인</a>
+<div id="hout" class="hout" aria-live="polite"></div>
+<div id="hjp" class="hjp" hidden><div class="hjpl">현지인에게 보여주기</div><div id="hjt"></div><div id="hjr" class="sub"></div></div>
+<button id="hspk" class="link" hidden>🔊 답변 듣기</button>
+<div class="hem"><a href="tel:110">경찰 110</a><a href="tel:119">구급·화재 119</a><a href="tel:+82232100404">영사콜센터</a></div>
+</section>
+<script>
+var DAYS=[
+{d:"2026-12-28",label:"12/28(월)",items:[
+["11:40","간사이공항 도착","입국심사·수하물, 보통 60~80분","도착 후 하루카 매표소로","Kansai International Airport"],
+["13:14","하루카 탑승","→ 14:01 오사카역 (47분)","늦으면 14:16 편","Osaka Station"],
+["14:10","점심: 오도루 우동","오사카역 제3빌딩 지하 2층, 역 구내","11:00 오픈. 후기 대표 메뉴는 잎새버섯 튀김. 가격 미확인","Odoru Udon Umeda"],
+["15:00","호텔 체크인","오사카역에서 도보","호텔 엘세레인 오사카, 도지마","Hotel Elsereine Osaka"],
+["15:40","신사이바시 쇼핑","미도스지선 약 ¥240","유니클로·드럭스토어·돈키호테","Shinsaibashi-suji Shopping Street"],
+["17:00","도톤보리 산책","일몰 약 16:55","17:30 원더 크루즈 전 글리코 간판 사진","Dotonbori"],
+["17:30","원더 크루즈 (조이패스)","약 20분, 17:00 이후 편만 가능","월~수는 사전 예약 필수, 승선장에서 QR 교환","Dotonbori Wonder Cruise"],
+["18:15","저녁: 오코노미야키 미즈노","크루즈 승선장에서 도보 (추정)","11:00~22:00(마지막 주문 21:00~21:30). 대표 야마이모야키·미즈노야키. 줄 대기 가능","Okonomiyaki Mizuno Dotonbori"],
+["19:30","우메다로 이동","난바→우메다 약 ¥240","20시 이후 도톤보리는 매우 혼잡","Umeda Station"],
+["20:15","우메다 스카이빌딩","호텔에서 도보 약 20분","9:30~22:30, 최종 22:00. 바람 대비","Umeda Sky Building"],
+["22:00","호텔 복귀","","",""]]},
+{d:"2026-12-29",label:"12/29(화)",items:[
+["08:30","호텔 출발 → 난바","미도스지선 약 ¥240","","Namba Station"],
+["09:00","구로몬 시장 (아침 겸 브런치)","난바에서 도보 10~12분","10:40까지, 연말 혼잡","Kuromon Market"],
+["10:50","한신 오사카난바역","도보 10분","","Osaka Namba Station Hanshin"],
+["11:15","한신 쾌속급행 → 산노미야","41분, ¥420","직통, 정확한 시각은 앱 확인","Sannomiya Station"],
+["12:00","점심: 스테이크랜드 고베점","산노미야역에서 도보 5분 이내 (후기 기준)","런치 11:00~14:00. 스테이크 ¥1,380~, 고베규 ¥3,500~, 예약 권장","Steakland Kobe"],
+["13:30","기타노 이진칸","도보 15~20분 또는 시티루프 ¥700","15:15까지. 풍향계의 관 최종 16:45, 2관 ¥800","Kitano Ijinkan Kobe"],
+["15:15","난킨마치로 이동","시티루프 또는 택시(대략)","현장에서 지도 앱 확인","Nankinmachi Kobe"],
+["15:45","난킨마치 (간식·랜턴)","—","16:30까지, 일몰 직전 황금빛","Nankinmachi Kobe"],
+["16:30","átoa로 이동","도보 약 15분","","atoa Kobe"],
+["16:45","átoa (조이패스)","성인 ¥2,600, 조이패스 사용","18:15까지, 최종 입관 18:30. 옥상 야경은 후반에","atoa Kobe"],
+["18:15","메리켄파크·포트타워","átoa에서 도보","포트타워 9:00~23:00, 일시 지정 티켓(선택)","Kobe Port Tower"],
+["19:15","하버랜드 저녁 + 대관람차","도보 이동, 대관람차 약 ¥800 별도","20:15까지, 대관람차 22:00까지","Kobe Harborland umie MOSAIC"],
+["20:30","JR 고베역 → 오사카역","약 25분, 약 ¥460","도보로 JR 고베역, 21:15 호텔 복귀","JR Kobe Station"]]},
+{d:"2026-12-30",label:"12/30(수)",items:[
+["07:15","호텔 출발","오사카역까지 도보 10분","","Osaka Station"],
+["07:35","JR 신쾌속 오사카→교토","약 29분, ¥580","교토에서 JR 나라선 환승","Kyoto Station"],
+["08:20","JR 나라선 → 이나리역","5분, ¥150","역 바로 앞이 신사","Inari Station"],
+["08:30","후시미이나리 대사","24시간, 무료","센본도리이 → 오쿠샤, 왕복 2~3시간","Fushimi Inari Taisha"],
+["10:15","케이한 → 기요미즈고조","약 10분","요금은 현장 확인","Kiyomizu-Gojo Station"],
+["10:45","기요미즈데라","오르막 도보 25분","6:00~18:00, ¥400~500","Kiyomizu-dera"],
+["12:15","산넨자카·니넨자카·점심","도보","연말 휴업 가게 있음","Sannenzaka Kyoto"],
+["13:15","기온·하나미코지","도보 15분","","Hanamikoji Gion"],
+["14:00","케이한 → 교바시","45~50분, 약 ¥430","환승 없음(특급·급행)","Kyobashi Station Osaka"],
+["15:20","오사카성 공원 (외관)","JR 오사카순환선","천수각 12/28~1/1 휴관","Osaka Castle Park"],
+["17:30","신세카이로 이동","지하철 환승, 30~40분","","Shinsekai"],
+["18:15","츠텐카쿠 타워 슬라이더","조이패스, 티켓센터 1층에서 QR 교환 (전망대 입장은 생략)","슬라이더 10:00~20:00(판매 19:30까지). 66세 이상·120cm 미만·임신 시 불가","Tsutenkaku"],
+["19:00","쿠시카츠 다루마 신세카이 총본점","1인 ¥2,000~3,000, 한 꼬치 ¥143~","11:00~22:30(마지막 22:00). 대기 김, 소스 두 번 찍기 금지","Kushikatsu Daruma Shinsekai Sohonten"],
+["21:00","호텔 복귀","사카이스지선","","Hotel Elsereine Osaka"]]},
+{d:"2026-12-31",label:"12/31(목)",items:[
+["06:45","기상·짐 정리","","",""],
+["07:40","체크아웃 → 오사카역","도보 10분","",""],
+["08:25","하루카 → 09:13 간사이공항","약 47분","시각표 직접 재확인","Osaka Station"],
+["09:45","체크인·수하물·면세","","12:40 출발, 늦어도 10:40까지 도착","Kansai International Airport"],
+["12:40","간사이공항 출발","","",""]]}
+];
+
+var EXTRA=[
+{friend:[["스탠다드 프로덕트 우메다 DT타워점","우메다 DT타워 지하 2층, 10:00 오픈. 오사카역 근처라 점심 전후로 들를 수 있음"],["스시도코로 타다","기타신치 4층, 8석 소개제, 예약 필요, 1인 ¥10,000 이상(후기). 12/28 저녁 대체안으로만 가능"],["텐푸라 텐토미","기타신치 2층, 11:30 오픈, 현금만(후기). 마감 시간 미확인"],["고칸 기타하마","기타하마. 살롱 디저트 한정 메뉴는 14:00부터. 12/30 오사카성 구경 뒤 후보"]],
+souv:[["미도스지 일루미네이션·글리코 간판","도톤보리 기념 사진 명소"]],
+cafe:[["신사이바시·도톤보리",[["PANAME Crêpes de Paris","4.9 (2,904)","✓ 크레페"],["accent. crepe","4.9 (374)","✓ 크레페"],["COLONY by EQI 신사이바시 아메무라","4.8 (5,493)",""],["Dr.Fruits","4.8 (1,448)",""],["UNREAL","4.8 (1,614)",""]]],["우메다·오사카역",[["grenier 우메다점","4.5 (1,138)","베이커리·과자"],["쇼콜라티에 팔레 도르 오사카점","4.4 (542)","✓ 초콜릿"],["RINGO Lucua Osaka","4.3 (214)",""],["Chandeleur","4.2 (653)","✓ 크레페"],["벨레빌레 화이티우메다점","4.2 (2,997)",""]]]]},
+{souv:[["고베 푸딩 (토라쿠)","상온 보관 가능, 1개 ¥324·4개 ¥1,296(GLT 기재). 산노미야역 앞 앙트레 마르셰 취급","https://www.gltjp.com/ko/directory/item/17345/"],["마법의 항아리 푸딩 (고베 프란츠)","산노미야·신고베·난킨마치 직영점. 항아리 용기 3층 푸딩","https://www.gltjp.com/ko/directory/item/18704/"],["가자미도리 치즈케이크","기타노 본점, 기타노 이진칸 거리 인근","https://www.kazamidori.co.jp/product/"],["등대 쿠키 (모토마치 케이크)","모토마치 상점가","https://motomachicake.com/confiserie/"],["고베 클래식 홍차 (루피시아)","고베 한정 판매","https://www.gltjp.com/ko/directory/item/18981/"],["고베 기념품 11선 (GLT)","전체 목록","https://www.gltjp.com/ko/article/item/21071/"]],
+cafe:[["기타노 이진칸",[["The Sultry Straits","4.9 (140)",""],["Penheur 기타노점","4.7 (435)","✓ 카눌레·캐러멜"],["真珠の館 Kitano Medium","4.6 (86)",""],["롯코 목장 카페 기타노도리","4.3 (108)",""]]],["난킨마치·모토마치·산노미야",[["K.K Crepe","4.7 (414)","✓ 크레페"],["몽플류","4.3 (579)","디저트"],["이스트 로열","4.3 (328)","과자"],["모토마치 케이크","4.2 (620)","✓ 케이크·등대 쿠키"],["Patisserie Tooth Tooth","4.2 (954)",""]]],["átoa·하버랜드·메리켄파크",[["KOBE CHOCO","4.4 (126)",""],["cafe &bar anthem","4.2 (498)",""],["프란츠 우미에 모자이크점","4.1 (270)","✓ 마법의 항아리 푸딩"],["Harbor Cafe (마리어트)","3.6 (99)",""]]]]},
+{friend:[["사라시나 키시멘 (교토)","신쿄고쿠 인근, 11:00 오픈, 청어소바. 기온에서 점심을 하면 대체안이 됨"],["니쿠나베 치바 (교토)","17:00 오픈이라 교토 일정(14시 철수)과 안 맞음"]],
+souv:[["츠케모노 (마스고, 다이야스)","절임 채소, 오래 보관 가능","https://www.masugo.co.jp"],["고시키마메 (마메마사)","오색 설탕콩, 선물용","https://mamemasa.co.jp/company_eng/"],["차·말차 (후쿠주엔 본점)","가벼워서 들고 오기 좋음","https://global.fukujuen.com"],["기요미즈야키 도자기 (아사히도)","기요미즈데라 인근 취급, 가마마다 문양이 다름","https://asahido.co.jp/en/"],["교센스 접는 부채 (마이센도)","작고 가벼운 공예품","https://maisendo.co.jp"],["교토 기념품 안내 (교토 관광 공식)","전체 목록","https://kyoto.travel/ko/travel-inspiration/kyoto-souvenirs-you-cant-leave-without/"]],
+cafe:[["기요미즈·산넨자카",[["LIBERTÉ PÂTISSERIE 기요미즈","4.6 (531)","빵·과자"],["GOKAGO","4.5 (1,080)",""],["Cha to Kakao","4.5 (611)","차·카카오 디저트"],["Eizando","4.5 (84)",""],["텐","4.4 (210)",""],["Maccha House","4.3 (1,151)","✓ 말차"]]],["기온·하나미코지",[["GION GOZU 시조점","4.6 (373)","패스트리"],["Gion Coffee Nanafuku","4.6 (540)","커피"],["쓰지리 기온 본점","4.4 (2,803)","✓ 말차 디저트"],["기온 코모리","4.3 (1,637)","✓ 일본식 디저트"],["기온 키나나 본점","4.2 (866)","✓ 아이스크림·파르페"]]],["후시미이나리",[["이모핏피","4.8 (821)","디저트"],["ABOUT US COFFEE","4.7 (794)","커피"],["후시미 이나리 산도 차야","4.6 (618)",""],["La Tiare Kyoto","4.6 (96)",""],["京豆庵 후시미이나리점","4.3 (199)","✓ 아이스크림"]]],["신세카이",[["MAZE CAFE SHINSEKAI","4.9 (424)",""],["카페 드 이즈미","4.8 (843)",""],["칸칸도","4.5 (182)","디저트"],["킷사 츠텐카쿠","4.2 (256)","커피"]]],["오사카성 쪽 (친구 추천)",[["고칸 기타하마","4.4 (2,468)","✓ 겨울 한정 밀푀유(14:00~, 수량 한정)"]]]]},
+{}
+];
+function extraHtml(d){var E=EXTRA[d]||{},h='';
+function det(title,body){return '<details class="ex"><summary>'+title+'</summary>'+body+'</details>'}
+if(E.friend&&E.friend.length)h+=det('친구 추천 후보 (일정 미배정)',E.friend.map(function(x){return '<div class="exr"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join(''));
+if(E.souv&&E.souv.length)h+=det('특산물·기념품',E.souv.map(function(x){return '<div class="exr"><b>'+(x[2]?'<a href="'+x[2]+'" target="_blank" rel="noopener">'+x[0]+'</a>':x[0])+'</b><span>'+x[1]+'</span></div>'}).join(''));
+if(E.cafe&&E.cafe.length)h+=det('근처 디저트 카페 (구글맵 평점순)',E.cafe.map(function(a){return '<div class="exa">'+a[0]+'</div>'+a[1].map(function(c){return '<div class="exr"><b>'+c[0]+'</b><span>★ '+c[1]+(c[2]?' · '+c[2]:'')+'</span></div>'}).join('')}).join('')+'<div class="exn">✓는 구글맵 업종·상호로 확인된 메뉴만 표시. 영업시간과 연말 휴무는 가기 전에 지도에서 확인하세요.</div>');
+return h}
+var ST={day:0,idx:0};
+var app=document.getElementById('app');
+function jst(){var f=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),o={};f.forEach(function(p){o[p.type]=p.value});return{d:o.year+'-'+o.month+'-'+o.day,m:parseInt(o.hour)*60+parseInt(o.minute)}}
+function mins(t){var a=t.split(':');return +a[0]*60+ +a[1]}
+function map(q){return q?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q):''}
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var live=false;
+(function init(){var n=jst();for(var i=0;i<DAYS.length;i++){if(DAYS[i].d===n.d){live=true;ST.day=i;var it=DAYS[i].items,k=0;for(var j=0;j<it.length;j++){if(mins(it[j][0])<=n.m)k=j}ST.idx=k}}})();
+function rowHtml(it,cls,withLink){return '<div class="row '+cls+'"><div class="t">'+it[0]+'</div><div class="b"><strong>'+e(it[1])+'</strong>'+(it[2]?'<p>'+e(it[2])+'</p>':'')+(it[3]?'<p>'+e(it[3])+'</p>':'')+(withLink&&it[4]?'<a href="'+map(it[4])+'" target="_blank" rel="noopener">지도 보기</a>':'')+'</div></div>'}
+function vNow(){var D=DAYS[ST.day],it=D.items,c=it[ST.idx],nx=it.slice(ST.idx+1,ST.idx+3);
+var h='<p class="sub">'+D.label+(live?' · 지금 일정':' · 여행 전 미리보기')+'</p><section class="hero"><div class="time">'+c[0]+'</div><h1>'+e(c[1])+'</h1>'+(c[2]?'<p class="move">'+e(c[2])+'</p>':'')+(c[3]?'<p class="note">'+e(c[3])+'</p>':'<p class="note"></p>')+(c[4]?'<a class="btn" href="'+map(c[4])+'" target="_blank" rel="noopener">지도에서 길찾기</a>':'')+'</section>';
+h+='<button class="link" id="adv">'+(ST.idx<it.length-1?'다음 일정으로':'이 날 끝, 다음 날로')+'</button>';
+if(nx.length){h+='<section class="next"><h2>이어서</h2>'+nx.map(function(x){return rowHtml(x,'',false)}).join('')+'</section>'}
+app.innerHTML=h;
+document.getElementById('adv').onclick=function(){if(ST.idx<it.length-1)ST.idx++;else if(ST.day<DAYS.length-1){ST.day++;ST.idx=0}render()}}
+function vPlan(){var D=DAYS[ST.day];var n=jst();
+var h='<div class="dayhead"><button id="pv" aria-label="이전 날">‹</button><h1>'+D.label+'</h1><button id="nx" aria-label="다음 날">›</button></div><div class="list">';
+D.items.forEach(function(x,i){var cls='';if(live&&D.d===n.d){if(i<ST.idx)cls='done';if(i===ST.idx)cls='cur'}h+=rowHtml(x,cls,true)});
+h+='</div>';
+h+=extraHtml(ST.day);
+if(ST.day===2)h+='<div class="warn">오사카성 천수각은 12/28~1/1 휴관입니다. 공원과 외관만 봅니다.</div>';
+if(ST.day===1)h+='<div class="warn">구로몬은 오전에 먼저 보고, 기타노는 15:15까지 마치고, 일몰(약 16:55) 무렵은 átoa에서 보냅니다.</div>';
+app.innerHTML=h;
+document.getElementById('pv').onclick=function(){ST.day=(ST.day+3)%4;ST.idx=0;render()};
+document.getElementById('nx').onclick=function(){ST.day=(ST.day+1)%4;ST.idx=0;render()}}
+function vMove(){app.innerHTML='<h1 style="font-size:28px;margin:4px 0 14px">교통</h1><table><tr><th>구간</th><th>수단</th><th>시간·요금</th></tr>'+
+'<tr><td>간사이공항→오사카</td><td>JR 하루카</td><td>47분, 사전예매</td></tr>'+
+'<tr><td>오사카→산노미야</td><td>JR 신쾌속·쾌속</td><td>21·28분, ¥420</td></tr>'+
+'<tr><td>우메다→산노미야</td><td>한큐</td><td>32분, ¥330</td></tr>'+
+'<tr><td>우메다→산노미야</td><td>한신</td><td>33분, ¥330</td></tr>'+
+'<tr><td>오사카→교토</td><td>JR 신쾌속</td><td>약 29분, 약 ¥580</td></tr>'+
+'<tr><td>고베 시티루프</td><td>버스 1일권</td><td>¥700</td></tr></table>'+
+'<h2 class="sec">하루카 시각 (패턴 기준)</h2><div class="list">'+
+rowHtml(['12/28','공항→오사카','13:14 → 14:01 · 다음 편 약 14:16',''],'',false)+
+rowHtml(['12/31','오사카→공항','08:25 → 09:13 · 예비 08:52 → 09:36',''],'',false)+'</div>'+
+'<div class="warn">하루카 시각과 12/31 시각표는 직접 확인하지 못했습니다. 출발 전 JR 서일본 앱에서 재확인하세요. 오사카 메트로는 12/30~1/3 휴일 시각표입니다.</div>'}
+var CHK=["하루카 12/28·12/31 시각 재확인","구로몬 시장 연말 점포 휴무","우메다 스카이빌딩 12/31 시간·요금","오사카성 일루미네이션 일정","노포 로쇼키 재오픈 여부","케이한 후시미이나리→기요미즈고조 요금","기요미즈데라 입장료(400/500엔)","연말 식당 영업시간","날씨 예보(평균 2~11℃)"];
+function vInfo(){var s={};try{s=JSON.parse(localStorage.getItem('chk')||'{}')}catch(x){}
+var h='<h1 style="font-size:28px;margin:4px 0 14px">정보</h1><table><tr><th>장소</th><th>시간</th><th>요금</th></tr>'+
+'<tr><td>우메다 스카이빌딩</td><td>9:30~22:30(최종 22:00)</td><td>현장 확인</td></tr>'+
+'<tr><td>오사카성 천수각</td><td colspan="2">12/28~1/1 휴관</td></tr>'+
+'<tr><td>기타노 풍향계의 관</td><td>9:00~17:00</td><td>¥500</td></tr>'+
+'<tr><td>포트타워</td><td>9:00~23:00</td><td>¥1,000~</td></tr>'+
+'<tr><td>후시미이나리</td><td>24시간</td><td>무료</td></tr>'+
+'<tr><td>기요미즈데라</td><td>6:00~18:00</td><td>¥400~500</td></tr></table>'+
+'<h2 class="sec">이벤트</h2><div class="list">'+
+rowHtml(['~12/31','미도스지 일루미네이션','17:00~25:00',''],'',false)+
+rowHtml(['~2/7','고베 신항초 나이트라이트','17:00~23:00',''],'',false)+
+rowHtml(['~1/31','하버랜드 일루미네이션','',''],'',false)+'</div>'+
+'<h2 class="sec">출발 전 확인</h2><div class="list">'+
+CHK.map(function(t,i){return '<label class="chk'+(s[i]?' on':'')+'"><input type="checkbox" data-i="'+i+'"'+(s[i]?' checked':'')+'><span>'+e(t)+'</span></label>'}).join('')+'</div>';
+app.innerHTML=h;
+Array.prototype.forEach.call(app.querySelectorAll('input[type=checkbox]'),function(b){b.onchange=function(){s[b.dataset.i]=b.checked;try{localStorage.setItem('chk',JSON.stringify(s))}catch(x){}b.parentNode.classList.toggle('on',b.checked)}})}
+function render(){var v=(location.hash||'#now').slice(1);if(['now','plan','move','info'].indexOf(v)<0)v='now';
+Array.prototype.forEach.call(document.querySelectorAll('nav a'),function(a){a.classList.toggle('on',a.dataset.v===v)});
+({now:vNow,plan:vPlan,move:vMove,info:vInfo})[v]();window.scrollTo(0,0)}
+window.addEventListener('hashchange',render);render();
+</script>
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var fab=$('hfab'),sh=$('hsh'),bg=$('hbg'),inp=$('hin'),sendB=$('hsend'),micB=$('hmic'),out=$('hout'),spk=$('hspk'),stat=$('hstat'),locB=$('hloc'),jp=$('hjp'),jt=$('hjt'),jr=$('hjr');
+var S=null,Dc=null,T=null,ready={s:false,d:false};
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null;
+var hist=[],busy=false,listening=false,voice=false,useLoc=false,coords=null,base='',lastSpeak='',ac=null,note='';
+function cap(n){try{var c=window.claude;if(c&&c.use)return Promise.resolve(c.use(n)).then(function(x){return x||null},function(){return null})}catch(x){}return Promise.resolve(null)}
+function pad(n){return n<10?'0'+n:''+n}
+function ui(){
+var canMic=!!(Dc||SR);
+micB.hidden=!canMic;
+micB.classList.toggle('on',listening);
+micB.textContent=listening?'듣는 중… 다시 누르면 전송':'🎤 말해서 물어보기';
+sendB.disabled=busy||!S;
+spk.hidden=!(lastSpeak&&(T||window.speechSynthesis));
+if(note)stat.textContent=note;
+else if(!ready.s)stat.textContent='연결 확인 중…';
+else if(!S)stat.textContent='Claude에 연결되지 않았습니다. 아래 긴급 번호를 이용하세요.';
+else if(!canMic&&ready.d)stat.textContent='키보드의 마이크 버튼으로 음성 입력할 수 있어요.';
+else stat.textContent=busy?'답변 작성 중…':'';
+}
+cap('sample').then(function(s){S=s;ready.s=true;ui()});
+cap('tts').then(function(t){T=t;ui()});
+cap('dictation').then(function(d){Dc=d;ready.d=true;
+if(Dc){Dc.onPartial(function(o){inp.value=(base?base+' ':'')+o.text});
+Dc.onFinal(function(o){base=(base?base+' ':'')+o.text;inp.value=base});
+Dc.onState(function(o){listening=o.state==='listening';ui()})}
+ui()});
+function ctx(){var n=jst(),L=[];
+L.push('현재 일본 시각: '+n.d+' '+pad(Math.floor(n.m/60))+':'+pad(n.m%60));
+L.push('숙소: Hotel Elsereine Osaka (오사카시 기타구 도지마 1-5-25, 530-0003, 전화 +81-6-6347-1484). 도지마 지하상가 C84 출구 직결, 오사카역에서 도보 약 10분.');
+L.push('여행 기간: 12/28 간사이공항 도착(11:40)~12/31 간사이공항 출발(12:40).');
+DAYS.forEach(function(D){L.push(D.label+' 일정: '+D.items.map(function(x){return x[0]+' '+x[1]}).join(' / '))});
+if(useLoc&&coords)L.push('현재 위치(GPS): 위도 '+coords.latitude.toFixed(5)+', 경도 '+coords.longitude.toFixed(5)+' (오차 약 '+Math.round(coords.accuracy)+'m)');
+return L.join('\n')}
+function PRE(){return '당신은 오사카·고베·교토를 여행 중인 한국인 가족을 돕는 현지 긴급 도우미입니다. 사용자는 급하거나 당황한 상태일 수 있습니다.\n규칙: 한국어로 6줄 이내, 지금 할 행동부터 짧게. 목숨이 위험해 보이면 첫 줄에 "지금 119(구급·화재) 또는 110(경찰)에 전화하세요"를 쓰세요. 영업시간·요금·운행 정보를 확신할 수 없으면 모른다고 말하고 확인 방법(구글맵, 역무원, 호텔 프런트 등)을 알려주세요. 현지인이나 직원에게 보여주면 도움이 될 때만 마지막에 두 줄로 "일본어: (일본어 문장)"과 "읽기: (한글 발음)"을 쓰세요. 마크다운 기호(*, #, -)는 쓰지 마세요. 의료·법률은 일반 안내만 하고 전문가나 119 연결을 권하세요.\n\n[여행 정보]\n'+ctx()}
+function show(t){var j='',r='',m=[];
+t.split('\n').forEach(function(l){var a=l.match(/^\s*일본어\s*[:：]\s*(.+)$/),b=l.match(/^\s*읽기\s*[:：]\s*(.+)$/);if(a)j=a[1];else if(b)r=b[1];else m.push(l)});
+var main=m.join('\n').trim();out.textContent=main;jp.hidden=!j;jt.textContent=j;jr.textContent=r?'읽기: '+r:'';lastSpeak=main.slice(0,1800)}
+function speak(){if(!lastSpeak)return;
+if(T){Promise.resolve().then(function(){return T.speak(lastSpeak)}).catch(function(){})}
+else if(window.speechSynthesis){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(lastSpeak);u.lang='ko-KR';speechSynthesis.speak(u)}catch(x){}}}
+function send(v){
+var q=inp.value.trim();
+if(!q||busy)return;
+if(!S){out.textContent='Claude에 연결할 수 없습니다. 아래 긴급 번호를 이용하거나 호텔 프런트에 도움을 요청하세요.';return}
+voice=!!v;busy=true;note='';jp.hidden=true;out.textContent='';lastSpeak='';
+hist.push({role:'user',content:q});
+if(hist.length>9)hist=hist.slice(-7);
+inp.value='';base='';ui();
+var msgs=hist.map(function(m,i){return i===0?{role:'user',content:PRE()+'\n\n[질문]\n'+m.content}:m});
+ac=new AbortController();
+S(msgs,{cache:false,signal:ac.signal,onText:function(o){out.textContent=o.text}}).then(function(r){
+var t=((r&&r.text)||'').trim();hist.push({role:'assistant',content:t});show(t);busy=false;ui();if(voice)speak()},
+function(er){hist.pop();inp.value=q;busy=false;out.textContent='';
+var c=er&&er.code;
+note=c==='rate_limited'?'요청이 너무 많습니다. 잠시 뒤 다시 보내세요.':c==='not_granted'?'Claude 호출이 허용되지 않았습니다.':(er&&er.name==='AbortError')?'':'답변을 받지 못했습니다. 네트워크를 확인하고 다시 보내거나 긴급 번호를 이용하세요.';
+ui()})}
+sendB.onclick=function(){send(false)};
+Array.prototype.forEach.call(sh.querySelectorAll('.hchips button'),function(b){b.onclick=function(){inp.value=b.dataset.q;send(false)}});
+function stopMic(){
+if(Dc){Promise.resolve(Dc.stop()).then(function(){listening=false;ui();send(true)},function(){listening=false;ui()})}
+else if(rec){try{rec.stop()}catch(x){}}}
+micB.onclick=function(){
+if(listening){stopMic();return}
+base=inp.value.trim();voice=true;note='';
+if(Dc){var p;try{p=Dc.start()}catch(x){p=Promise.reject(x)}
+listening=true;ui();
+Promise.resolve(p).catch(function(er){listening=false;var c=(er&&(er.code||er.name))||'알 수 없음';note=c==='not_granted'?'마이크가 허용되지 않았습니다. 키보드의 🎤 버튼으로 입력하세요.':'이 화면에서는 음성 입력이 안 됩니다(코드: '+c+'). 키보드의 🎤 버튼으로 입력하세요.';ui();try{inp.focus()}catch(x){}})}
+else if(SR){try{rec=new SR();rec.lang='ko-KR';rec.interimResults=true;rec.continuous=false;
+rec.onresult=function(ev){var t='';for(var i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;inp.value=(base?base+' ':'')+t};
+rec.onend=function(){listening=false;ui();if(voice&&inp.value.trim())send(true)};
+rec.onerror=function(ev){listening=false;var c=(ev&&ev.error)||'알 수 없음';note='이 화면에서는 음성 입력이 안 됩니다(코드: '+c+'). 키보드의 🎤 버튼으로 입력하세요.';ui();try{inp.focus()}catch(x){}};
+rec.start();listening=true}catch(x){listening=false;note='이 화면에서는 음성 입력이 안 됩니다(코드: '+((x&&x.name)||'오류')+'). 키보드의 🎤 버튼으로 입력하세요.';try{inp.focus()}catch(y){}}ui()}};
+locB.onclick=function(){
+function lab(){locB.textContent='📍 내 위치 포함: '+(useLoc?'켬':'끔')}
+if(useLoc){useLoc=false;coords=null;lab();return}
+function noLoc(why){useLoc=false;coords=null;lab();note='이 화면에서는 위치를 가져올 수 없습니다'+(why?'('+why+')':'')+'. 근처 역·간판 이름을 질문에 적거나, 아래 구글맵으로 주소를 확인해 붙여 넣으세요.';$('hmap').hidden=false;ui()}
+if(!navigator.geolocation){noLoc('미지원');return}
+useLoc=true;lab();
+try{navigator.geolocation.getCurrentPosition(function(p){coords=p.coords;note='';$('hmap').hidden=true;ui()},function(er){noLoc(er&&er.code===1?'권한 거부':er&&er.code===3?'시간 초과':'위치 확인 실패')},{enableHighAccuracy:true,timeout:8000,maximumAge:60000})}catch(x){noLoc('차단됨')}};
+spk.onclick=speak;
+function open(){sh.hidden=false;bg.hidden=false;ui();sh.focus()}
+function close(){voice=false;if(listening){try{if(Dc)Dc.stop();else if(rec)rec.abort()}catch(x){}listening=false}
+try{if(T)T.stop();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(x){}
+sh.hidden=true;bg.hidden=true;fab.focus()}
+fab.onclick=open;$('hx').onclick=close;bg.onclick=close;
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!sh.hidden)close()});
+ui();
+})();
+</script>
+</body>
+</html>
